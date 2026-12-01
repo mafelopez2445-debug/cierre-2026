@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cierre 2026 · Atracción del Talento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: juguetón, cálido, de equipo; humor de oficina de reclutamiento
+   IDEA: una carta de oferta laboral para el "puesto" de cerrar el año
+   PICTURE: el sobre que se abre, el muñeco del año viejo, la caja de regalo, el pase, las 12 uvas
+   COLOUR and TYPE: amarillo de la suerte de Año Nuevo, berenjena profunda, coral; Unbounded + DM Sans + Caveat para la firma
+   LAYOUT: una sola columna tipo celular, un paso por pantalla, progreso arriba */
+:root{color-scheme:light dark;
+--bg:light-dark(#FFD23F,#1F0E2B);--ink:light-dark(#2A1238,#FFF1C9);--soft:light-dark(#5B3A63,#D9C3E6);
+--paper:light-dark(#FFFBEF,#2E1840);--pink:light-dark(#FFE9A3,#3A2050);--line:light-dark(#2A123833,#FFF1C933);
+--coral:#FF5A36;--sun:#FFD23F;--grape:#7B3FA0;--btn:light-dark(#2A1238,#FFD23F);--btnInk:light-dark(#FFD23F,#1F0E2B)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+.app{max-width:520px;margin:0 auto;min-height:100%;padding:18px 20px 40px;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px}
+.brand{font-size:13px;font-weight:700}
+.dots{display:flex;gap:6px}.dots i{width:22px;height:6px;border-radius:9px;background:var(--line);transition:background .3s}.dots i.on{background:var(--ink)}
+.step{display:none;flex:1;flex-direction:column;gap:18px;animation:in .5s ease both}.step.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+h1,h2{font-family:Unbounded,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,9vw,46px)}h2{font-size:clamp(26px,7vw,34px)}
+p{margin:0}.lead{font-size:17px;color:var(--soft)}
+.btn{appearance:none;border:0;border-radius:16px;min-height:56px;padding:0 24px;font:700 17px "DM Sans",sans-serif;background:var(--btn);color:var(--btnInk);cursor:pointer;width:100%;transition:transform .15s,opacity .2s}
+.btn:active{transform:scale(.98)}.btn:disabled{opacity:.35;cursor:not-allowed}
+.link{appearance:none;background:none;border:0;color:var(--ink);font:700 15px "DM Sans",sans-serif;text-decoration:underline;text-underline-offset:4px;min-height:44px;cursor:pointer;padding:0}
+h1[tabindex],h2[tabindex]{outline:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.push{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+.card{background:var(--paper);border-radius:22px;padding:22px;box-shadow:0 18px 40px -22px #2A123899}
+/* sobre */
+.envwrap{flex:1;display:grid;place-items:center;padding:24px 0}
+.env{position:relative;width:min(88vw,340px);aspect-ratio:1.45;border:0;padding:0;background:none;cursor:pointer;perspective:900px}
+.env .back{position:absolute;inset:0;background:var(--coral);border-radius:14px}
+.env .letter{position:absolute;left:7%;right:7%;top:8%;bottom:8%;background:#FFFBEF;border-radius:8px;transition:transform .8s .35s cubic-bezier(.2,.8,.2,1);display:grid;place-items:center;font:600 13px "DM Sans";color:#2A1238;padding:12px;text-align:center}
+.env .pocket{position:absolute;inset:0;background:#E8452A;border-radius:14px;clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)}
+.env .flap{position:absolute;left:0;right:0;top:0;height:60%;background:#FF7A5C;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s;border-radius:14px 14px 0 0}
+.env .seal{position:absolute;left:50%;top:52%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:var(--sun);color:#2A1238;display:grid;place-items:center;font:800 16px Unbounded;box-shadow:0 0 0 5px #FFD23F55;transition:opacity .3s}
+.env.open .flap{transform:rotateX(180deg);z-index:0}.env.open .seal{opacity:0}.env.open .letter{transform:translateY(-58%)}
+.env:not(.open){animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-1.5deg)}}
+.tap{font-weight:700;text-align:center}
+/* carta */
+.paper{background:#FFFBEF;color:#2A1238;border-radius:6px;padding:26px 22px;box-shadow:0 22px 40px -24px #000a;position:relative}
+.paper::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:repeating-linear-gradient(90deg,var(--coral) 0 18px,var(--sun) 18px 36px);border-radius:6px 6px 0 0}
+.paper .meta{font-size:13px;color:#6B5570;display:flex;justify-content:space-between;margin-bottom:14px}
+.paper p{margin-bottom:12px;opacity:0;animation:in .6s ease forwards}
+.paper strong{background:linear-gradient(transparent 55%,#FFD23F 55%)}
+.sigline{font:600 30px Caveat,cursive;color:#7B3FA0;margin-top:4px}
+/* ritual */
+.notes{display:flex;flex-wrap:wrap;gap:10px}
+.note{appearance:none;border:0;cursor:pointer;background:#FFFBEF;color:#2A1238;font:500 15px "DM Sans";padding:12px 14px;min-height:48px;border-radius:4px;box-shadow:0 8px 16px -10px #0008;transform:rotate(var(--r));transition:transform .75s cubic-bezier(.5,-.3,.6,1),opacity .75s}
+.note.toss{transform:translate(var(--dx),var(--dy)) scale(.15) rotate(540deg);opacity:0;pointer-events:none}
+.pyre{display:flex;align-items:flex-end;justify-content:center;gap:14px}
+.pyre svg{width:150px;height:170px;overflow:visible}
+.flame{transform-origin:75px 150px;transform:scale(var(--f,0));transition:transform .5s}
+.flame path{animation:flick .5s ease-in-out infinite alternate}
+@keyframes flick{to{transform:translateY(-3px) scaleY(1.06)}}
+.count{font:800 28px Unbounded}
+/* regalo */
+.giftbtn{appearance:none;background:none;border:0;padding:0;cursor:pointer;display:grid;place-items:center;margin:8px auto}
+.giftbtn svg{width:220px;height:220px;overflow:visible}
+.shake{animation:shake .45s}@keyframes shake{25%{transform:rotate(-7deg)}50%{transform:rotate(6deg)}75%{transform:rotate(-3deg)}}
+#lid{transition:transform .7s cubic-bezier(.2,.9,.3,1.3),opacity .7s;transform-origin:110px 80px}
+.off #lid{transform:translate(40px,-120px) rotate(28deg);opacity:0}
+.reveal{display:none}.reveal.on{display:block;animation:in .5s ease both}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}.swatches i{width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 2px #0002}
+.tbd{display:inline-block;background:var(--pink);border-radius:999px;padding:4px 12px;font-weight:700;font-size:14px}
+/* pase */
+.ticket{background:var(--paper);border-radius:22px;overflow:hidden;box-shadow:0 18px 40px -22px #000a}
+.ticket .hd{background:var(--coral);color:#2A1238;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.ticket .hd b{font:800 18px Unbounded}
+.rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:20px 22px}
+.rows small{display:block;font-size:13px;color:var(--soft)}.rows b{font-size:17px;white-space:nowrap}
+.maplink{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--ink);text-underline-offset:4px}
+.perf{border-top:2px dashed var(--line);margin:0 22px;position:relative}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:18px 22px 22px;text-align:center}
+.cd b{display:block;font:800 26px Unbounded;font-variant-numeric:tabular-nums}.cd span{font-size:13px;color:var(--soft)}
+.letterbox{display:flex;gap:18px;align-items:center}.bigletter{flex:none;width:96px;height:96px;border-radius:24px;background:var(--coral);color:#2A1238;display:grid;place-items:center;font:800 52px Unbounded,sans-serif}
+.confirm{display:flex;flex-direction:column;gap:12px}
+.tip{font-size:15px;background:var(--pink);border-radius:14px;padding:12px 16px}
+label{font-weight:700;font-size:15px;display:block;margin-bottom:6px}
+input{width:100%;min-height:50px;border-radius:14px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font:16px "DM Sans";padding:0 14px}
+/* uvas */
+.grapes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.grape{appearance:none;border:0;cursor:pointer;aspect-ratio:1;border-radius:50%;min-height:44px;background:radial-gradient(circle at 35% 30%,#C58BE6,var(--grape) 55%,#4E2168);transition:transform .25s,opacity .3s}
+.grape:hover{transform:scale(1.08)}.grape.ate{opacity:.25;transform:scale(.8)}
+.wish{min-height:76px;display:grid;place-items:center;text-align:center;font:700 18px "DM Sans";padding:14px;border-radius:16px;background:var(--paper)}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.paper p{opacity:1}}
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="top"><span class="brand">Atracción del Talento · Cierre 2026</span><div class="dots" id="dots" aria-hidden="true"></div></header>
+
+  <section class="step on" data-s="0" aria-labelledby="t0">
+    <h1 id="t0">Tienes un sobre nuevo</h1>
+    <p class="lead">Llegó un documento importante del equipo de Atracción del Talento. Es sobre tu proceso 2026.</p>
+    <div class="envwrap">
+      <button class="env" id="env" aria-label="Abrir el sobre">
+        <span class="back"></span><span class="letter">Carta de oferta<br>Cierre 2026</span><span class="pocket"></span><span class="flap"></span><span class="seal">AT</span>
+      </button>
+    </div>
+    <p class="tap">Toca el sobre para abrirlo</p>
+  </section>
+
+  <section class="step" data-s="1" aria-labelledby="t1">
+    <h2 id="t1">Carta de oferta</h2>
+    <div class="paper">
+      <div class="meta"><span>Lima, diciembre 2026</span><span>Ref. CIERRE-2026</span></div>
+      <p style="animation-delay:.1s">Estimad@ compañer@:</p>
+      <p style="animation-delay:.6s">Después de revisar a detalle tu desempeño este año (spoiler: la rompiste), nos alegra comunicarte que fuiste <strong>seleccionad@</strong> para el puesto de:</p>
+      <p style="animation-delay:1.2s;font:800 22px/1.15 Unbounded,sans-serif">Cerrar el 2026 a lo grande</p>
+      <p style="animation-delay:1.8s">El puesto incluye celebrar todo lo que logramos juntos, un <strong>intercambio de regalos</strong> y muchos bocaditos. Antes de firmar, revisa las condiciones.</p>
+      <p style="animation-delay:2.4s;margin:0">Con cariño,</p>
+      <p class="sigline" style="animation-delay:2.6s;margin:0">Equipo Atracción del Talento</p>
+    </div>
+    <div class="push"><button class="btn" data-go="2">Ver las condiciones</button></div>
+  </section>
+
+  <section class="step" data-s="2" aria-labelledby="t2">
+    <h2 id="t2">Condición 1: suelta el 2026</h2>
+    <p class="lead">Al 2027 se entra liviano. Toca cada papelito para lanzarlo al año viejo.</p>
+    <div class="notes" id="notes"></div>
+    <div class="pyre">
+      <svg viewBox="0 0 150 170" id="pyre" role="img" aria-label="Muñeco del año viejo">
+        <g class="flame" id="flame"><path d="M75 160c-40 0-52-30-38-58 6 14 14 16 16 10-4-22 8-44 26-56-2 18 10 26 18 40 6-8 6-16 4-22 16 14 24 34 16 56-6 20-20 30-42 30z" fill="#FF5A36"/><path d="M75 160c-22 0-28-16-20-32 4 8 10 8 10 2 0-12 6-24 14-30 0 12 8 16 12 26 6 16 2 34-16 34z" fill="#FFD23F"/></g>
+        <g id="doll"><rect x="56" y="64" width="38" height="58" rx="10" fill="#7B3FA0"/><circle cx="75" cy="48" r="18" fill="#FFFBEF" stroke="#2A1238" stroke-width="3"/><circle cx="69" cy="46" r="2.5" fill="#2A1238"/><circle cx="81" cy="46" r="2.5" fill="#2A1238"/><path d="M68 55q7 5 14 0" stroke="#2A1238" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M56 78l-16 16M94 78l16 16" stroke="#7B3FA0" stroke-width="8" stroke-linecap="round"/><text x="75" y="100" text-anchor="middle" font-family="Unbounded" font-weight="800" font-size="11" fill="#FFD23F">2026</text><path d="M62 122v26M88 122v26" stroke="#7B3FA0" stroke-width="8" stroke-linecap="round"/></g>
+      </svg>
+      <div><div class="count" id="burnCount">0/7</div><div style="font-size:14px;color:var(--soft)">soltados</div></div>
+    </div>
+    <div class="push"><p id="burnMsg" style="text-align:center;font-weight:700;min-height:26px"></p><button class="btn" id="toGift" data-go="3" disabled>Siguiente condición</button></div>
+  </section>
+
+  <section class="step" data-s="3" aria-labelledby="t3">
+    <h2 id="t3">Condición 2: el intercambio</h2>
+    <p class="lead" id="giftHint">Esta caja tiene un secreto. Tócala tres veces para abrirla.</p>
+    <button class="giftbtn" id="gift" aria-label="Tocar la caja de regalo">
+      <svg viewBox="0 0 220 220" aria-hidden="true">
+        <ellipse cx="110" cy="206" rx="80" ry="10" fill="#2A123833"/>
+        <rect x="30" y="96" width="160" height="110" rx="12" fill="#FF5A36"/><rect x="30" y="96" width="160" height="14" fill="#E8452A"/>
+        <rect x="98" y="96" width="24" height="110" fill="#7B3FA0"/>
+        <g id="lid"><rect x="18" y="66" width="184" height="36" rx="10" fill="#FF7A5C"/><rect x="98" y="66" width="24" height="36" fill="#7B3FA0"/>
+        <path d="M110 66C90 30 52 28 54 50c2 18 34 18 56 16zM110 66c20-36 58-38 56-16-2 18-34 18-56 16z" fill="none" stroke="#7B3FA0" stroke-width="11" stroke-linejoin="round"/><circle cx="110" cy="64" r="10" fill="#FFD23F"/></g>
+        <text x="110" y="168" text-anchor="middle" font-family="Unbounded" font-weight="800" font-size="40" fill="#FFFBEF" id="q">?</text>
+      </svg>
+    </button>
+    <div class="reveal card" id="giftCard">
+      <p style="font:800 22px/1.15 Unbounded,sans-serif;margin-bottom:10px">¡Hay intercambio de regalos!</p>
+      <p style="font:800 17px Unbounded,sans-serif;margin-bottom:6px">Temática: por colores</p>
+      <p style="margin-bottom:12px">Cada uno cuenta cuál es su color favorito. Luego regalas algo del color favorito de la persona que te tocó en el sorteo.</p>
+      <div class="swatches" aria-hidden="true"><i style="background:#FF5A36"></i><i style="background:#FFD23F"></i><i style="background:#3FA06B"></i><i style="background:#3F7BE0"></i><i style="background:#7B3FA0"></i><i style="background:#F28AB8"></i><i style="background:#2A1238"></i></div>
+      <p style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 12px">Presupuesto: <span class="tbd">S/ 50 máximo</span></p>
+      <p class="tip" style="margin:0"><b>¿A quién le regalas?</b> El nombre de la persona que te tocó te llegará por la app del sorteo, muy pronto.</p>
+    </div>
+    <div class="push"><button class="btn" id="toPass" data-go="4" disabled>Siguiente condición</button></div>
+  </section>
+
+  <section class="step" data-s="4" aria-labelledby="t3b">
+    <h2 id="t3b">Condición 3: los bocaditos</h2>
+    <p class="lead">Cada uno lleva algo para comer o tomar que empiece con la letra de su nombre.</p>
+    <div><label for="snackName">Escribe tu nombre</label><input id="snackName" autocomplete="given-name" placeholder="Ej. Mafe"></div>
+    <div class="card letterbox" id="snackBox">
+      <div class="bigletter" id="bigLetter">?</div>
+      <div><p id="snackTitle" style="font-weight:700;font-size:17px;margin-bottom:6px">Escribe tu nombre para ver tu letra</p><p id="snackIdeas" style="font-size:15px;color:var(--soft)">Te damos algunas ideas para que no te compliques.</p></div>
+    </div>
+    <div class="push"><button class="btn" data-go="5" id="toTicket">Ver mi pase de ingreso</button></div>
+  </section>
+
+  <section class="step" data-s="5" aria-labelledby="t4">
+    <h2 id="t4">Tu pase de ingreso</h2>
+    <div class="ticket">
+      <div class="hd"><b>CIERRE 2026</b><span>Pase · 1 persona</span></div>
+      <div class="rows">
+        <div><small>Fecha de ingreso</small><b>Vie 11 dic</b></div>
+        <div><small>Hora</small><b>5:30 p.m.</b></div>
+        <div style="grid-column:1/-1"><small>Lugar</small><b style="white-space:normal">Casa de Mafe</b><span style="display:block;font-size:15px">Calle Manuel A. Fuentes 928, San Isidro</span><a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Calle+Manuel+A.+Fuentes+928,+San+Isidro,+Lima">Ver en Google Maps</a></div>
+        <div style="grid-column:1/-1"><small>Llevas</small><b style="white-space:normal">Tu regalo (S/ 50 máx.) y tu bocadito</b></div>
+      </div>
+      <div class="perf"></div>
+      <div class="cd" aria-live="off"><div><b id="cdD">0</b><span>días</span></div><div><b id="cdH">00</b><span>horas</span></div><div><b id="cdM">00</b><span>min</span></div><div><b id="cdS">00</b><span>seg</span></div></div>
+    </div>
+    <p class="tip"><b>Tip de la casa:</b> si quieres sumar suerte para el 2027, ven con algo amarillo.</p>
+    <div class="push"><button class="btn" data-go="6">Siguiente</button></div>
+  </section>
+
+  <section class="step" data-s="6" aria-labelledby="t5">
+    <h2 id="t5">¿Aceptas la oferta?</h2>
+    <div class="card confirm">
+      <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><rect x="6" y="14" width="44" height="34" rx="10" fill="#FF5A36"/><path d="M16 48l-6 10 16-10z" fill="#FF5A36"/><rect x="20" y="24" width="38" height="30" rx="10" fill="#7B3FA0"/><path d="M50 54l6 8-14-8z" fill="#7B3FA0"/><path d="M31 39l5 5 10-11" stroke="#FFD23F" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <p style="font:800 20px/1.2 Unbounded,sans-serif">Si aceptas, confírmalo en este chat</p>
+      <p>Así podremos enviarte quién será tu <strong>amigo secreto</strong> por la app que definiremos en los siguientes días.</p>
+    </div>
+    <div class="push"><button class="btn" id="accept">¡Acepto! Ya confirmo en el chat</button></div>
+  </section>
+
+  <section class="step" data-s="7" aria-labelledby="t6">
+    <h1 id="t6">¡Bienvenid@ al cierre!</h1>
+    <p class="lead" id="welcome">No te olvides de confirmar en el chat. Te esperamos el viernes 11 de diciembre a las 5:30 p.m. en casa de Mafe.</p>
+    <div class="card" style="display:flex;flex-direction:column;gap:14px">
+      <p style="font:800 19px/1.2 Unbounded,sans-serif">Mientras tanto, cómete tus 12 uvas</p>
+      <p style="font-size:15px;color:var(--soft);margin-top:-6px">Cada una trae un deseo para el equipo en el 2027. <b id="grapeCount">0/12</b></p>
+      <div class="grapes" id="grapes"></div>
+      <div class="wish" id="wish" aria-live="polite">Toca una uva</div>
+    </div>
+    <div class="push"><button class="link" id="restart" style="align-self:center">Ver la invitación desde el inicio</button></div>
+  </section>
+</main>
+<canvas id="fx" aria-hidden="true"></canvas>
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const steps=$$('.step'), N=steps.length;
+const dots=$('#dots'); dots.innerHTML=steps.map(()=>'<i></i>').join('');
+let cur=0;
+function go(n,quiet){
+  cur=n; steps.forEach(s=>s.classList.toggle('on',+s.dataset.s===n));
+  [...dots.children].forEach((d,i)=>d.classList.toggle('on',i<=n));
+  window.scrollTo({top:0,behavior:'smooth'});
+  const h=steps[n].querySelector('h1,h2'); if(h&&!quiet){h.tabIndex=-1;h.focus({preventScroll:true});}
+}
+$$('[data-go]').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.go)));
+go(0,true);
+
+/* confeti */
+const fx=$('#fx'), cx=fx.getContext('2d'); let parts=[], raf=0;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function burst(n=120){
+  if(reduce) return;
+  const W=fx.width=innerWidth*devicePixelRatio, H=fx.height=innerHeight*devicePixelRatio;
+  const cols=['#FF5A36','#FFD23F','#7B3FA0','#FFFBEF','#C58BE6'];
+  for(let i=0;i<n;i++) parts.push({x:W/2+(Math.random()-.5)*W*.3,y:H*.45,vx:(Math.random()-.5)*16*devicePixelRatio,vy:(-Math.random()*16-6)*devicePixelRatio,r:Math.random()*6,s:(Math.random()*6+5)*devicePixelRatio,c:cols[i%5],life:0});
+  if(!raf) loop();
+}
+function loop(){
+  cx.clearRect(0,0,fx.width,fx.height);
+  parts.forEach(p=>{p.vy+=.45*devicePixelRatio;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=.15;p.life++;
+    cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore();});
+  parts=parts.filter(p=>p.y<fx.height+40&&p.life<400);
+  raf=parts.length?requestAnimationFrame(loop):(cx.clearRect(0,0,fx.width,fx.height),0);
+}
+
+/* paso 0: sobre */
+const env=$('#env');
+env.addEventListener('click',()=>{ if(env.classList.contains('open')) return; env.classList.add('open'); setTimeout(()=>go(1),reduce?0:1300); });
+
+/* paso 2: soltar el 2026 */
+const NOTES=['El calor insoportable','El virus que persigue a Atracción','Los pendientes de último minuto','Las reuniones que pudieron ser un correo','El tráfico de la Javier Prado','El "te lo paso en un ratito"','El estrés de cierre de mes'];
+const notes=$('#notes'); let burned=0;
+notes.innerHTML=NOTES.map((t,i)=>`<button class="note" style="--r:${[-3,2,-1.5,3,-2,2.5,-1][i%7]}deg">${t}</button>`).join('');
+const flame=$('#flame');
+notes.querySelectorAll('.note').forEach(b=>b.addEventListener('click',()=>{
+  const a=b.getBoundingClientRect(), t=$('#pyre').getBoundingClientRect();
+  b.style.setProperty('--dx',(t.left+t.width/2-a.left-a.width/2)+'px');
+  b.style.setProperty('--dy',(t.top+t.height*.7-a.top-a.height/2)+'px');
+  b.classList.add('toss'); b.setAttribute('aria-hidden','true'); b.tabIndex=-1;
+  burned++; $('#burnCount').textContent=burned+'/'+NOTES.length;
+  flame.style.setProperty('--f',Math.min(1.25,burned/(NOTES.length-1)));
+  if(burned===NOTES.length){ $('#burnMsg').textContent='¡Listo! Más liviano imposible.'; $('#toGift').disabled=false; setTimeout(()=>burst(70),500); }
+}));
+
+/* paso 3: regalo */
+const gift=$('#gift'); let taps=0;
+gift.addEventListener('click',()=>{
+  if(taps>=3) return; taps++;
+  const svg=gift.querySelector('svg'); svg.classList.remove('shake'); void svg.getBoundingClientRect(); svg.classList.add('shake');
+  if(taps<3){ $('#giftHint').textContent=taps===1?'Algo se movió adentro… dos toques más.':'¡Uno más!'; return; }
+  gift.classList.add('off'); $('#q').textContent='';
+  $('#giftHint').textContent='¡Se abrió!';
+  $('#giftCard').classList.add('on'); $('#toPass').disabled=false; burst(140);
+});
+
+/* paso 4: cuenta regresiva */
+const target=new Date('2026-12-11T17:30:00-05:00').getTime();
+const pad2=n=>String(n).padStart(2,'0');
+function tick(){ const d=Math.max(0,target-Date.now());
+  $('#cdD').textContent=Math.floor(d/864e5); $('#cdH').textContent=pad2(Math.floor(d/36e5)%24);
+  $('#cdM').textContent=pad2(Math.floor(d/6e4)%60); $('#cdS').textContent=pad2(Math.floor(d/1e3)%60); }
+tick(); const timer=setInterval(tick,1000);
+
+/* paso 4: bocaditos */
+const SNACKS={
+A:'alfajores, arroz con leche, alitas, aceitunas, Ambrosoli, agua de manzana, aguaymanto con chocolate',
+B:'butifarras, brownies, bizcochos, bolitas de queso, Bon o Bon, bombones, banana chips, Big Cola',
+C:'causitas, cachitos, canchita, chocotejas, chicha morada, Chizitos, Cuates, Cua Cua, Casino, Coca-Cola',
+D:'donas, Doritos, dulces, duraznos en almíbar, dip de guacamole con nachos, D\'Onofrio',
+E:'empanaditas, enrollados de jamón, ensalada de frutas, emoliente, Evervess',
+F:'fruta picada, fresas con chocolate, flan, Frugos, Fanta, galletas Field, Frac',
+G:'galletas, gomitas, gelatina, guacamole, Glacitas, Gloria, gaseosa',
+H:'humitas, hamburguesitas, huevos rellenos, habas saladas, helado, Hershey\'s',
+I:'Inca Kola, Inka Chips, Inka Corn, infusiones, ice tea',
+J:'jugo de maracuyá, pan con jamón del país, sánguches de jamón y queso, Jet, jarra de chicha',
+K:'keke, kiwi, Kinder, Kit Kat, Karinto, Kola Real',
+L:'limonada, leche asada, langostinos apanados, Lay\'s, lúcuma en mousse o helado',
+M:'mazamorra morada, mini sánguches, mixtos, muffins, maní, Morochas, M&M\'s, galletas Margarita, mango picado',
+N:'nachos, nuggets, naranjada, Nik, Nutella con galletas, nueces',
+O:'Oreo, ocopa, olivas, orejitas de hojaldre, Oreo bañadas en chocolate',
+P:'pizza, papitas, pionono, pan con chicharrón, palitos de queso, popcorn, Pringles, Piqueo Snax, Picaras',
+Q:'queque, quesadillas, quiche, queso con galletas, queso fresco con camote',
+R:'rosquitas, rocotitos rellenos, rolls de canela, refresco de maracuyá, Ritz, Rellenitas',
+S:'sánguches, salchipapas, salchichas cóctel, suspiro a la limeña, sushi, Sublime, Sprite',
+T:'tequeños, tamalitos, tortilla, turrón, té helado, Tentación, Tortees, Triángulo',
+U:'uvas, uvas con queso, untable de queso con galletas',
+V:'voladores, vasitos de fruta, vasitos de gelatina, volcán de chocolate, Vizzio, vino',
+W:'wantanes fritos, wafers, waffles, wraps, chocolates Winter\'s',
+Y:'yuquitas fritas, yuca a la huancaína, yogurt con granola, yogurt Gloria',
+Z:'zanahorias con dip, zumo de naranja, Zuko'};
+const snackIn=$('#snackName');
+snackIn.addEventListener('input',()=>{
+  const v=snackIn.value.trim(); const raw=v.charAt(0).toUpperCase();
+  const L=raw==='Ñ'?'Ñ':raw.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  $('#bigLetter').textContent=L||'?';
+  if(!L){ $('#snackTitle').textContent='Escribe tu nombre para ver tu letra'; $('#snackIdeas').textContent='Te damos algunas ideas para que no te compliques.'; return; }
+  $('#snackTitle').textContent='Te toca la letra '+L;
+  $('#snackIdeas').textContent=SNACKS[L]?'Ideas: '+SNACKS[L]+'.':'¡Letra difícil! Ponte creativ@, vale todo.';
+});
+
+/* paso 6: confirmación */
+$('#accept').addEventListener('click',()=>{
+  const n=snackIn.value.trim();
+  $('#t6').textContent=n?'¡Bienvenid@ al cierre, '+n+'!':'¡Bienvenid@ al cierre!';
+  go(7); setTimeout(()=>burst(180),250);
+});
+
+/* paso 6: 12 uvas */
+const WISHES=['Más cafecitos en equipo','Candidatos que sí contestan el teléfono','Procesos que cierran a la primera','Vacaciones sin pendientes','Que nunca falte la buena vibra','Ferias laborales llenas de talento','Correos con respuesta el mismo día','Más celebraciones como esta','Reuniones cortas y con agenda','Un equipo igual de bacán','Mucho crecimiento para todos','Salud, risas y nuevos logros'];
+const grapes=$('#grapes'); let eaten=0;
+grapes.innerHTML=WISHES.map((_,i)=>`<button class="grape" aria-label="Uva ${i+1}"></button>`).join('');
+grapes.querySelectorAll('.grape').forEach((g,i)=>g.addEventListener('click',()=>{
+  $('#wish').textContent=WISHES[i];
+  if(!g.classList.contains('ate')){ g.classList.add('ate'); eaten++; $('#grapeCount').textContent=eaten+'/12';
+    if(eaten===12){ $('#wish').textContent='¡12 de 12! Que el 2027 nos traiga todo eso y más.'; burst(160); } }
+}));
+
+$('#restart').addEventListener('click',()=>{
+  env.classList.remove('open'); burned=0; taps=0; eaten=0;
+  location.reload();
+});
+}
+</script>
+</body>
+</html>
