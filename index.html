@@ -37,6 +37,28 @@ h1[tabindex],h2[tabindex]{outline:none}
 button:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
 .push{margin-top:auto;display:flex;flex-direction:column;gap:10px}
 .card{background:var(--paper);border-radius:22px;padding:22px;box-shadow:0 18px 40px -22px #2A123899}
+/* historias */
+.story{position:relative;width:100%;aspect-ratio:9/15;max-height:74vh;margin:0 auto;border-radius:22px;overflow:hidden;background:#1F0E2B;box-shadow:0 24px 50px -24px #000c;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.story::after{content:"";position:absolute;left:0;right:0;top:0;height:70px;background:linear-gradient(#1F0E2B88,transparent);z-index:3;pointer-events:none}
+.bars{position:absolute;left:10px;right:10px;top:10px;display:flex;gap:3px;z-index:4;pointer-events:none}
+.bars span{flex:1;height:3px;border-radius:3px;background:#FFF1C955;overflow:hidden}.bars i{display:block;height:100%;width:0;background:#FFF1C9}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .45s;pointer-events:none}.slide.on{opacity:1}
+.slide .blur{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(24px) brightness(.55)}
+.slide img,.slide video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.slide.on img{animation:zoom 7s ease-out both}@keyframes zoom{from{transform:scale(1.06)}to{transform:scale(1)}}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:60px 18px 20px;background:linear-gradient(transparent,#1F0E2Bee);color:#FFF1C9}
+.cap p{font-weight:700;font-size:17px;line-height:1.35}
+.chip{display:inline-block;background:var(--sun);color:#2A1238;font-weight:700;font-size:13px;border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.tcard{display:flex;flex-direction:column;justify-content:center;gap:14px;padding:34px 26px;color:#2A1238}
+.tcard .k{font-weight:700;font-size:14px}.tcard h3{font:800 clamp(28px,8vw,38px)/1.05 Unbounded,sans-serif;margin:0;letter-spacing:-.02em;text-wrap:balance}
+.tcard p{font-size:17px;line-height:1.5}
+.zone{position:absolute;top:0;bottom:0;z-index:3;background:none;border:0;padding:0;cursor:pointer}.zone.prev{left:0;width:33%}.zone.next{right:0;width:67%}
+.zone:focus-visible{outline-offset:-6px}
+.storybtn{position:relative;z-index:5;pointer-events:auto;margin-top:8px;background:#2A1238;color:#FFD23F}
+.sound{position:absolute;right:12px;top:24px;z-index:5;min-width:44px;min-height:44px;border-radius:999px;border:0;background:#1F0E2B99;color:#FFF1C9;font:700 13px "DM Sans";padding:0 12px;cursor:pointer}
+.storyfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--soft)}
+.msgbox{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#E7FFDB;color:#1B3A12;border-radius:14px;padding:12px 14px;font-weight:700}
+.msgbox button{flex:none;min-height:44px;border-radius:12px;border:0;background:#1F8F4E;color:#fff;font:700 14px "DM Sans";padding:0 14px;cursor:pointer}
 /* sobre */
 .envwrap{flex:1;display:grid;place-items:center;padding:24px 0}
 .env{position:relative;width:min(88vw,340px);aspect-ratio:1.45;border:0;padding:0;background:none;cursor:pointer;perspective:900px}
@@ -103,7 +125,19 @@ input{width:100%;min-height:50px;border-radius:14px;border:2px solid var(--line)
 <main class="app">
   <header class="top"><span class="brand">Atracción del Talento · Cierre 2026</span><div class="dots" id="dots" aria-hidden="true"></div></header>
 
-  <section class="step on" data-s="0" aria-labelledby="t0">
+  <section class="step on" data-s="0" aria-labelledby="t00">
+    <h2 id="t00" style="font-size:clamp(22px,6vw,28px)">Antes de abrir tu sobre…</h2>
+    <div class="story" id="story" aria-roledescription="historias">
+      <div class="bars" id="bars"></div>
+      <div id="slides"></div>
+      <button class="zone prev" id="zPrev" aria-label="Recuerdo anterior"></button>
+      <button class="zone next" id="zNext" aria-label="Siguiente recuerdo"></button>
+      <button class="sound" id="sound" hidden>Activar sonido</button>
+    </div>
+    <div class="storyfoot"><button class="link" id="nextCh">Siguiente capítulo</button><span>Mantén para pausar</span><button class="link" id="skip">Saltar todo</button></div>
+  </section>
+
+  <section class="step" data-s="1" aria-labelledby="t0">
     <h1 id="t0">Tienes un sobre nuevo</h1>
     <p class="lead">Llegó un documento importante del equipo de Atracción del Talento. Es sobre tu proceso 2026.</p>
     <div class="envwrap">
@@ -114,7 +148,7 @@ input{width:100%;min-height:50px;border-radius:14px;border:2px solid var(--line)
     <p class="tap">Toca el sobre para abrirlo</p>
   </section>
 
-  <section class="step" data-s="1" aria-labelledby="t1">
+  <section class="step" data-s="2" aria-labelledby="t1">
     <h2 id="t1">Carta de oferta</h2>
     <div class="paper">
       <div class="meta"><span>Lima, diciembre 2026</span><span>Ref. CIERRE-2026</span></div>
@@ -125,10 +159,10 @@ input{width:100%;min-height:50px;border-radius:14px;border:2px solid var(--line)
       <p style="animation-delay:2.4s;margin:0">Con cariño,</p>
       <p class="sigline" style="animation-delay:2.6s;margin:0">Equipo Atracción del Talento</p>
     </div>
-    <div class="push"><button class="btn" data-go="2">Ver las condiciones</button></div>
+    <div class="push"><button class="btn" data-go="3">Ver las condiciones</button></div>
   </section>
 
-  <section class="step" data-s="2" aria-labelledby="t2">
+  <section class="step" data-s="3" aria-labelledby="t2">
     <h2 id="t2">Condición 1: suelta el 2026</h2>
     <p class="lead">Al 2027 se entra liviano. Toca cada papelito para lanzarlo al año viejo.</p>
     <div class="notes" id="notes"></div>
@@ -139,10 +173,10 @@ input{width:100%;min-height:50px;border-radius:14px;border:2px solid var(--line)
       </svg>
       <div><div class="count" id="burnCount">0/7</div><div style="font-size:14px;color:var(--soft)">soltados</div></div>
     </div>
-    <div class="push"><p id="burnMsg" style="text-align:center;font-weight:700;min-height:26px"></p><button class="btn" id="toGift" data-go="3" disabled>Siguiente condición</button></div>
+    <div class="push"><p id="burnMsg" style="text-align:center;font-weight:700;min-height:26px"></p><button class="btn" id="toGift" data-go="4" disabled>Siguiente condición</button></div>
   </section>
 
-  <section class="step" data-s="3" aria-labelledby="t3">
+  <section class="step" data-s="4" aria-labelledby="t3">
     <h2 id="t3">Condición 2: el intercambio</h2>
     <p class="lead" id="giftHint">Esta caja tiene un secreto. Tócala tres veces para abrirla.</p>
     <button class="giftbtn" id="gift" aria-label="Tocar la caja de regalo">
@@ -163,10 +197,10 @@ input{width:100%;min-height:50px;border-radius:14px;border:2px solid var(--line)
       <p style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 12px">Presupuesto: <span class="tbd">S/ 50 máximo</span></p>
       <p class="tip" style="margin:0"><b>¿A quién le regalas?</b> El nombre de la persona que te tocó te llegará por la app del sorteo, muy pronto.</p>
     </div>
-    <div class="push"><button class="btn" id="toPass" data-go="4" disabled>Siguiente condición</button></div>
+    <div class="push"><button class="btn" id="toPass" data-go="5" disabled>Siguiente condición</button></div>
   </section>
 
-  <section class="step" data-s="4" aria-labelledby="t3b">
+  <section class="step" data-s="5" aria-labelledby="t3b">
     <h2 id="t3b">Condición 3: los bocaditos</h2>
     <p class="lead">Cada uno lleva algo para comer o tomar que empiece con la letra de su nombre.</p>
     <div><label for="snackName">Escribe tu nombre</label><input id="snackName" autocomplete="given-name" placeholder="Ej. Mafe"></div>
@@ -174,10 +208,10 @@ input{width:100%;min-height:50px;border-radius:14px;border:2px solid var(--line)
       <div class="bigletter" id="bigLetter">?</div>
       <div><p id="snackTitle" style="font-weight:700;font-size:17px;margin-bottom:6px">Escribe tu nombre para ver tu letra</p><p id="snackIdeas" style="font-size:15px;color:var(--soft)">Te damos algunas ideas para que no te compliques.</p></div>
     </div>
-    <div class="push"><button class="btn" data-go="5" id="toTicket">Ver mi pase de ingreso</button></div>
+    <div class="push"><button class="btn" data-go="6" id="toTicket">Ver mi pase de ingreso</button></div>
   </section>
 
-  <section class="step" data-s="5" aria-labelledby="t4">
+  <section class="step" data-s="6" aria-labelledby="t4">
     <h2 id="t4">Tu pase de ingreso</h2>
     <div class="ticket">
       <div class="hd"><b>CIERRE 2026</b><span>Pase · 1 persona</span></div>
@@ -191,22 +225,24 @@ input{width:100%;min-height:50px;border-radius:14px;border:2px solid var(--line)
       <div class="cd" aria-live="off"><div><b id="cdD">0</b><span>días</span></div><div><b id="cdH">00</b><span>horas</span></div><div><b id="cdM">00</b><span>min</span></div><div><b id="cdS">00</b><span>seg</span></div></div>
     </div>
     <p class="tip"><b>Tip de la casa:</b> si quieres sumar suerte para el 2027, ven con algo amarillo.</p>
-    <div class="push"><button class="btn" data-go="6">Siguiente</button></div>
+    <div class="push"><button class="btn" data-go="7">Siguiente</button></div>
   </section>
 
-  <section class="step" data-s="6" aria-labelledby="t5">
+  <section class="step" data-s="7" aria-labelledby="t5">
     <h2 id="t5">¿Aceptas la oferta?</h2>
     <div class="card confirm">
       <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><rect x="6" y="14" width="44" height="34" rx="10" fill="#FF5A36"/><path d="M16 48l-6 10 16-10z" fill="#FF5A36"/><rect x="20" y="24" width="38" height="30" rx="10" fill="#7B3FA0"/><path d="M50 54l6 8-14-8z" fill="#7B3FA0"/><path d="M31 39l5 5 10-11" stroke="#FFD23F" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <p style="font:800 20px/1.2 Unbounded,sans-serif">Si aceptas, confírmalo en este chat</p>
+      <p style="font:800 20px/1.2 Unbounded,sans-serif">Si aceptas, confírmalo en el chat de WhatsApp</p>
+      <p>Escribe este mensaje en el grupo:</p>
+      <div class="msgbox"><span id="okMsg">¡Acepto la oferta! Cierre 2026 ✅</span><button id="copyMsg">Copiar</button></div>
       <p>Así podremos enviarte quién será tu <strong>amigo secreto</strong> por la app que definiremos en los siguientes días.</p>
     </div>
-    <div class="push"><button class="btn" id="accept">¡Acepto! Ya confirmo en el chat</button></div>
+    <div class="push"><button class="btn" id="accept">Listo, ya confirmé en WhatsApp</button></div>
   </section>
 
-  <section class="step" data-s="7" aria-labelledby="t6">
+  <section class="step" data-s="8" aria-labelledby="t6">
     <h1 id="t6">¡Bienvenid@ al cierre!</h1>
-    <p class="lead" id="welcome">No te olvides de confirmar en el chat. Te esperamos el viernes 11 de diciembre a las 5:30 p.m. en casa de Mafe.</p>
+    <p class="lead" id="welcome">No te olvides de confirmar en el grupo de WhatsApp. Te esperamos el viernes 11 de diciembre a las 5:30 p.m. en casa de Mafe.</p>
     <div class="card" style="display:flex;flex-direction:column;gap:14px">
       <p style="font:800 19px/1.2 Unbounded,sans-serif">Mientras tanto, cómete tus 12 uvas</p>
       <p style="font-size:15px;color:var(--soft);margin-top:-6px">Cada una trae un deseo para el equipo en el 2027. <b id="grapeCount">0/12</b></p>
@@ -250,9 +286,134 @@ function loop(){
   raf=parts.length?requestAnimationFrame(loop):(cx.clearRect(0,0,fx.width,fx.height),0);
 }
 
-/* paso 0: sobre */
+/* paso 0: historias de recuerdos */
+const C=(k,title,text,bg,fg='#2A1238')=>({t:'card',k,title,text,bg,fg});
+const P=(n,ch,cap)=>({t:'img',src:'fotos/'+n+'.jpg',ch,cap});
+const V=(n,ch,cap)=>({t:'video',src:'videos/'+n+'.mp4',poster:'videos/'+n+'.jpg',ch,cap});
+const STORY=[
+  {...C('Cierre 2026','2026, qué año',"Hubo procesos que no cerraban, ferias que nos dejaron sin voz y celebraciones por cualquier excusa. Hubo locuras que no salen en ningún reporte y despedidas que todavía nos pesan. Antes de cerrar el año, demos una última mirada a todo lo que vivimos juntos.",'#7B3FA0','#FFF1C9'),d:11000},
+  C("Capítulo 1","Manos a la obra","Procesos, reuniones y uno que otro susto. Igual siempre hubo tiempo para la foto.","#FF7A5C",'#2A1238'),
+  P("34","Manos a la obra","Equipo en modo chamba"),
+  P("23","Manos a la obra","Pausa de 30 segundos para la foto"),
+  P("27","Manos a la obra","Reunión improvisada entre escritorios"),
+  P("29","Manos a la obra","Cuando el proceso no sale a la primera"),
+  P("30","Manos a la obra","Reunión con conexión remota incluida"),
+  P("26","Manos a la obra","Fin de jornada, misión cumplida"),
+  P("14","Manos a la obra","Reuniones virtuales que igual se sentían cerca"),
+  P("17","Manos a la obra","Cámaras prendidas, sonrisas incluidas"),
+  P("19","Manos a la obra","Y siempre alguien con su emoji de lentes"),
+  V("v8","Manos a la obra","Sesión de fotos frente al logo"),
+  C("Capítulo 2","Ponerse la camiseta","Salimos a buscar talento y a mostrar lo que hacemos, con todo.","#C58BE6",'#2A1238'),
+  P("43","Ponerse la camiseta","Listos en el stand antes de que llegue la gente"),
+  P("04","Ponerse la camiseta","Feria laboral: bolsas repartidas y cero voz al final del día"),
+  P("07","Ponerse la camiseta","De feria en feria representando al equipo"),
+  P("36","Ponerse la camiseta","Talleres con futuros talentos"),
+  P("46","Ponerse la camiseta","Presentando COSAPIA: reclutamiento con IA"),
+  P("49","Ponerse la camiseta","Explicándole el proyecto a todo el que pasaba"),
+  V("v1","Ponerse la camiseta","Cuando presentas y el público se ríe (para bien)"),
+  P("25","Ponerse la camiseta","Evento oficial, camisa COSAPI incluida"),
+  C("Capítulo 3","Las celebraciones","Porque en este equipo cualquier excusa es buena para una torta.","#FFFBEF",'#2A1238'),
+  P("44","Las celebraciones","Operación cumpleaños: decorando antes de que llegue la cumpleañera"),
+  V("v7","Las celebraciones","Todo listo para la sorpresa"),
+  P("39","Las celebraciones","Felices 28, Maite"),
+  P("02","Las celebraciones","Las celebraciones chiquitas también cuentan"),
+  P("21","Las celebraciones","La revelación de género del bebé de Sarita"),
+  P("24","Las celebraciones","Delivery de cupcakes por toda la oficina"),
+  P("15","Las celebraciones","Celebrando a la futura mamá"),
+  P("37","Las celebraciones","Cuando llega algo dulce al escritorio"),
+  P("38","Las celebraciones","Torta para todos"),
+  V("v6","Las celebraciones","Postre en la mesa redonda"),
+  P("08","Las celebraciones","Cuando cada uno trajo algo y terminamos con un banquete"),
+  P("47","Las celebraciones","Celebrando en grande"),
+  P("48","Las celebraciones","Y la foto de respaldo, por si alguien salió con los ojos cerrados"),
+  C("Capítulo 4","Las locuras","Lo que pasa en Atracción, se queda en Atracción.","#FF7A5C",'#2A1238'),
+  P("22","Las locuras","Un monstruo azul suelto en la oficina"),
+  P("28","Las locuras","El look que nadie pidió"),
+  P("45","Las locuras","Taller de manualidades, modo disfraces"),
+  P("10","Las locuras","Detrás de cámaras: armando los disfraces"),
+  V("v3","Las locuras","Fiestas Patrias en la oficina"),
+  P("09","Las locuras","El día que el equipo se volvió prócer"),
+  P("35","Las locuras","Halloween en la oficina"),
+  V("v2","Las locuras","Saludo navideño desde el escritorio"),
+  P("18","Las locuras","Vóley después de la chamba"),
+  C("Capítulo 5","Las salidas","Las mejores reuniones no tuvieron agenda.","#FFFBEF",'#2A1238'),
+  P("20","Las salidas","Almuerzos de equipo"),
+  P("13","Las salidas","Cuando la sobremesa se alarga"),
+  P("05","Las salidas","Salidas de noche"),
+  P("11","Las salidas","Las amigas que te deja la chamba"),
+  P("32","Las salidas","La noche de las pelucas"),
+  P("33","Las salidas","Pelucas puestas, cero vergüenza"),
+  P("31","Las salidas","Lentes oscuros de noche, como debe ser"),
+  P("16","Las salidas","Noches que no salen en el reporte mensual"),
+  P("40","Las salidas","El cartel más sincero de la noche"),
+  P("41","Las salidas","…y no fue el único"),
+  P("42","Las salidas","Lágrimas del practicante"),
+  V("v4","Las salidas","Cuando empezó el show"),
+  V("v5","Las salidas","Y luego nadie se quedó sentado"),
+  C("Capítulo 6","Los que se fueron (pero no del todo)","Este año también nos tocó despedir a gente muy especial. Se fueron a nuevos retos, pero aquí siempre tienen su sitio.","#2A1238",'#FFF1C9'),
+  P("50","Los que se fueron (pero no del todo)","César, que nos abandonó por la competencia (todavía duele)"),
+  P("01","Los que se fueron (pero no del todo)","La despedida de Grace, que se fue a otra empresa"),
+  P("06","Los que se fueron (pero no del todo)","El desayuno de despedida de Jhony y Luis"),
+  P("03","Los que se fueron (pero no del todo)","El after office para despedir a Jhony de Legal y a Grace"),
+  {...C('Hasta pronto',"Y también para Jhonny y Wilder","Jhonny Bedoya y Wilder, de Compensaciones, se nos fueron tan rápido que no alcanzamos a hacerles su despedida. Pero siempre los vamos a recordar y extrañar.",'#FFFBEF'),d:7000},
+  P("12",'Cierre 2026',"Y a los que seguimos aquí: gracias por este año"),
+  {t:'end'}
+];
+const slidesEl=$('#slides'), barsEl=$('#bars'), story=$('#story');
+slidesEl.innerHTML=STORY.map((x,i)=>{
+  if(x.t==='card') return `<div class="slide tcard" style="background:${x.bg};color:${x.fg}"><span class="k">${x.k}</span><h3>${x.title}</h3><p>${x.text}</p></div>`;
+  if(x.t==='end') return `<div class="slide tcard" style="background:#2A1238;color:#FFF1C9"><span class="k" style="color:#FFD23F">Gracias, equipo</span><h3>Por todo esto, y por lo que viene</h3><p>Ahora sí, tenemos algo para ti.</p><button class="btn storybtn" id="toEnv" style="background:#FFD23F;color:#2A1238">Abrir mi sobre</button></div>`;
+  const media=x.t==='video'?`<video src="${x.src}" poster="${x.poster}" playsinline muted preload="none"></video>`:`<img src="${x.src}" alt="${x.cap.replace(/"/g,'&quot;')}" ${i>3?'loading="lazy"':''}>`;
+  return `<div class="slide ph"><div class="blur" style="background-image:url('${x.t==='video'?x.poster:x.src}')"></div>${media}<div class="cap"><span class="chip">${x.ch}</span><p>${x.cap}</p></div></div>`;
+}).join('');
+barsEl.innerHTML=STORY.map(()=>'<span><i></i></span>').join('');
+const slideEls=[...slidesEl.children], barIs=[...barsEl.querySelectorAll('i')], barSp=[...barsEl.children];
+const chOf=[]; STORY.forEach((x,i)=>chOf[i]=(x.t==='card'||x.t==='end')?i:chOf[i-1]);
+let si=0, elapsed=0, lastT=0, paused=false, storyOn=true, muted=true;
+const dur=x=>x.d||(x.t==='card'?5000:x.t==='end'?Infinity:3800);
+function show(i){
+  si=Math.max(0,Math.min(STORY.length-1,i)); elapsed=0;
+  slideEls.forEach((el,k)=>{el.classList.toggle('on',k===si); const v=el.querySelector('video'); if(v&&k!==si) v.pause();});
+  barIs.forEach((b,k)=>b.style.width=k<si?'100%':'0');
+  barSp.forEach((b,k)=>b.style.display=(chOf[k]===chOf[si]||(STORY[si].t==='card'&&chOf[k]===si))?'':'none');
+  const v=slideEls[si].querySelector('video'); $('#sound').hidden=!v;
+  if(v){v.preload='auto'; v.muted=muted; v.currentTime=0; v.play().catch(()=>{});}
+  const nv=slideEls[si+1]&&slideEls[si+1].querySelector('video'); if(nv) nv.preload='auto';
+  const last=STORY[si].t==='end'; $('#zPrev').hidden=false; $('#zNext').hidden=last;
+}
+function frame(t){
+  const dt=lastT?t-lastT:0; lastT=t;
+  if(storyOn&&!paused){
+    const x=STORY[si], v=slideEls[si].querySelector('video');
+    let p;
+    if(v){ p=v.duration?v.currentTime/v.duration:0; if(v.ended) return next(), requestAnimationFrame(frame); }
+    else { elapsed+=dt; p=elapsed/dur(x); }
+    barIs[si].style.width=Math.min(100,(p||0)*100)+'%';
+    if(p>=1) next();
+  }
+  requestAnimationFrame(frame);
+}
+const next=()=>{ if(si<STORY.length-1) show(si+1); };
+const prev=()=>show(si-1);
+let downAt=0;
+function bindZone(el,fn){
+  el.addEventListener('pointerdown',()=>{downAt=performance.now(); paused=true; const v=slideEls[si].querySelector('video'); if(v) v.pause();});
+  el.addEventListener('pointerup',()=>{ paused=false; const held=performance.now()-downAt>280; const v=slideEls[si].querySelector('video'); if(v) v.play().catch(()=>{}); if(!held) fn(); });
+  el.addEventListener('pointerleave',()=>{ if(paused){paused=false; const v=slideEls[si].querySelector('video'); if(v) v.play().catch(()=>{});} });
+  el.addEventListener('click',e=>{ if(e.detail===0) fn(); });
+}
+bindZone($('#zPrev'),prev); bindZone($('#zNext'),next);
+addEventListener('keydown',e=>{ if(cur!==0) return; if(e.key==='ArrowRight') next(); if(e.key==='ArrowLeft') prev(); });
+$('#sound').addEventListener('click',()=>{ muted=!muted; const v=slideEls[si].querySelector('video'); if(v) v.muted=muted; $('#sound').textContent=muted?'Activar sonido':'Silenciar'; });
+const leaveStory=()=>{ storyOn=false; slideEls.forEach(el=>{const v=el.querySelector('video'); if(v) v.pause();}); go(1); };
+$('#skip').addEventListener('click',leaveStory);
+$('#nextCh').addEventListener('click',()=>{ let k=si+1; while(k<STORY.length&&STORY[k].t!=='card'&&STORY[k].t!=='end') k++; show(Math.min(k,STORY.length-1)); });
+slidesEl.addEventListener('click',e=>{ if(e.target.id==='toEnv') leaveStory(); });
+show(0); requestAnimationFrame(frame);
+
+/* paso 1: sobre */
 const env=$('#env');
-env.addEventListener('click',()=>{ if(env.classList.contains('open')) return; env.classList.add('open'); setTimeout(()=>go(1),reduce?0:1300); });
+env.addEventListener('click',()=>{ if(env.classList.contains('open')) return; env.classList.add('open'); setTimeout(()=>go(2),reduce?0:1300); });
 
 /* paso 2: soltar el 2026 */
 const NOTES=['El calor insoportable','El virus que persigue a Atracción','Los pendientes de último minuto','Las reuniones que pudieron ser un correo','El tráfico de la Javier Prado','El "te lo paso en un ratito"','El estrés de cierre de mes'];
@@ -329,7 +490,7 @@ snackIn.addEventListener('input',()=>{
 $('#accept').addEventListener('click',()=>{
   const n=snackIn.value.trim();
   $('#t6').textContent=n?'¡Bienvenid@ al cierre, '+n+'!':'¡Bienvenid@ al cierre!';
-  go(7); setTimeout(()=>burst(180),250);
+  go(8); setTimeout(()=>burst(180),250);
 });
 
 /* paso 6: 12 uvas */
@@ -341,6 +502,12 @@ grapes.querySelectorAll('.grape').forEach((g,i)=>g.addEventListener('click',()=>
   if(!g.classList.contains('ate')){ g.classList.add('ate'); eaten++; $('#grapeCount').textContent=eaten+'/12';
     if(eaten===12){ $('#wish').textContent='¡12 de 12! Que el 2027 nos traiga todo eso y más.'; burst(160); } }
 }));
+
+$('#copyMsg').addEventListener('click',async()=>{
+  const t=$('#okMsg').textContent;
+  try{ await navigator.clipboard.writeText(t); $('#copyMsg').textContent='¡Copiado!'; }
+  catch(_){ const r=document.createRange(); r.selectNodeContents($('#okMsg')); const sel=getSelection(); sel.removeAllRanges(); sel.addRange(r); $('#copyMsg').textContent='Selecciónalo y copia'; }
+});
 
 $('#restart').addEventListener('click',()=>{
   env.classList.remove('open'); burned=0; taps=0; eaten=0;
